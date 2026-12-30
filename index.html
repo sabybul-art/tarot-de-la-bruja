@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8">
+<title>El tarot de la bruja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Grenze+Gotisch:wght@500;700&display=swap">
+<style>
+:root{--noche:#160628;--tela:#260d47;--viola:#4b1f8a;--lila:#d3b8ff;--oro:#f6c945;--brillo:#ffe9a3;--tinta:#f7efff;--rosa:#ff9cc4;--tit:'Grenze Gotisch','Old English Text MT',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--noche);color:var(--tinta);font:18px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--tit);font-weight:700;line-height:1.05;margin:0;color:var(--brillo);text-wrap:balance}
+p{margin:0 0 .7em}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brillo);outline-offset:3px}
+[hidden]{display:none!important}
+.b{min-height:48px;padding:10px 22px;border-radius:26px;border:2px solid var(--oro);background:none;color:var(--brillo);font-weight:700}
+.b:hover{background:#f6c94522}
+.b.o{background:linear-gradient(#ffe48c,#e9ad27);color:#2a0d3d;border-color:#ffe9a3}
+.b.o:hover{background:linear-gradient(#fff0b8,#f6c945)}
+.b:disabled{opacity:.45;cursor:default}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".35" stop-color="#e9ad27"/><stop offset=".6" stop-color="#ffe28a"/><stop offset="1" stop-color="#b9790f"/></linearGradient>
+<linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2a0f5c"/><stop offset="1" stop-color="#6a2fa8"/></linearGradient>
+<clipPath id="recorte"><rect x="14" y="34" width="172" height="228" rx="4"/></clipPath>
+<symbol id="dorso" viewBox="0 0 200 320"><rect width="200" height="320" rx="14" fill="url(#oro)"/><rect x="7" y="7" width="186" height="306" rx="9" fill="#2b0f5a"/><rect x="17" y="17" width="166" height="286" rx="5" fill="none" stroke="#f6c945" stroke-width="2"/>
+<g fill="none" stroke="#f6c945" stroke-width="2.500"><circle cx="100" cy="160" r="62"/><circle cx="100" cy="160" r="54" stroke-width="1"/><path d="M100 98L136.400 210.200L41 140.900H159L63.600 210.200Z"/></g>
+<path d="M74 160Q100 134 126 160Q100 186 74 160Z" fill="#ffe9a3"/><circle cx="100" cy="160" r="11" fill="#7b3fc4"/><circle cx="100" cy="160" r="5" fill="#1a0833"/>
+<g fill="#f6c945"><path d="M100 34A20 20 0 1 0 119 60A16 16 0 0 1 100 34Z"/><path d="M100 286A20 20 0 1 0 81 260A16 16 0 0 1 100 286Z"/><path d="M36 32l4 10 10 4-10 4-4 10-4-10-10-4 10-4ZM164 32l4 10 10 4-10 4-4 10-4-10-10-4 10-4ZM36 260l4 10 10 4-10 4-4 10-4-10-10-4 10-4ZM164 260l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/></g></symbol>
+</defs></svg>
+<style>
+#app{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+#escena{position:relative;height:clamp(270px,44vh,440px);overflow:hidden;background:#1c0838}
+#escena>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#app[data-paso="elegir"] #escena,#app[data-paso="mesa"] #escena{height:clamp(210px,30vh,300px)}
+.llama{transform-origin:50% 100%;transform-box:fill-box;animation:llama 2.200s ease-in-out infinite alternate}
+.llama.b2{animation-duration:1.700s}
+@keyframes llama{from{transform:scale(1,1)}to{transform:scale(.86,1.120) skewX(3deg)}}
+#ojos{transform-origin:400px 232px;animation:pes 6s infinite}
+@keyframes pes{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.aura{transition:opacity .8s}.aura.am{opacity:0}
+[data-animo="amorosa"] .aura.mi{opacity:0}[data-animo="amorosa"] .aura.am{opacity:1}
+.boca2,.ceja2{display:none}
+[data-animo="amorosa"] :is(.boca1,.ceja1){display:none}[data-animo="amorosa"] :is(.boca2,.ceja2){display:inline}
+@media(min-width:1000px){#app{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:none}#escena,#app[data-paso] #escena{position:sticky;top:0;height:100vh}}
+</style>
+<div id="app" data-paso="areas" data-animo="misteriosa">
+<div id="escena"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Una bruja de sombrero alto, sentada detrás de su bola de cristal, entre velas encendidas">
+<defs>
+<radialGradient id="pared" cx=".5" cy=".4" r=".75"><stop stop-color="#5b259c"/><stop offset=".6" stop-color="#32116a"/><stop offset="1" stop-color="#1a0733"/></radialGradient>
+<radialGradient id="lunag" cx=".4" cy=".35" r=".7"><stop stop-color="#fff6d2"/><stop offset="1" stop-color="#f6c945"/></radialGradient>
+<radialGradient id="bola" cx=".38" cy=".3" r=".75"><stop stop-color="#fff"/><stop offset=".25" stop-color="#d9b8ff"/><stop offset=".7" stop-color="#8b45dd"/><stop offset="1" stop-color="#3b1482"/></radialGradient>
+<radialGradient id="bola2" cx=".38" cy=".3" r=".75"><stop stop-color="#fff"/><stop offset=".25" stop-color="#ffd9c4"/><stop offset=".7" stop-color="#ee5f9c"/><stop offset="1" stop-color="#7a1f62"/></radialGradient>
+<radialGradient id="g1"><stop stop-color="#b57bff" stop-opacity=".75"/><stop offset="1" stop-color="#b57bff" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2"><stop stop-color="#ff8fb8" stop-opacity=".8"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient>
+<radialGradient id="g3"><stop stop-color="#ffd76a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+<linearGradient id="capa" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7a35c9"/><stop offset="1" stop-color="#2b0e5c"/></linearGradient>
+<linearGradient id="som" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#54209a"/><stop offset="1" stop-color="#210a45"/></linearGradient>
+<linearGradient id="piel" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f7d6b8"/><stop offset="1" stop-color="#d79a82"/></linearGradient>
+<linearGradient id="mesa" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5a1f86"/><stop offset="1" stop-color="#28093f"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="url(#pared)"/>
+<circle cx="400" cy="210" r="196" fill="#1b0840"/><circle cx="400" cy="210" r="196" fill="none" stroke="url(#oro)" stroke-width="9"/><circle cx="400" cy="210" r="176" fill="none" stroke="#f6c945" stroke-width="1.500"/>
+<circle cx="470" cy="150" r="98" fill="url(#lunag)"/><circle cx="504" cy="112" r="15" fill="#e6b33a" opacity=".45"/><circle cx="530" cy="164" r="10" fill="#e6b33a" opacity=".45"/>
+<g id="anillo" fill="#ffe28a"></g>
+<g fill="#fff2c0"><path d="M268 122l3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM300 60l2 7 7 2-7 2-2 7-2-7-7-2 7-2ZM252 210l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/></g>
+<!-- estantes -->
+<g><path d="M0 172H150V184H0ZM650 172H800V184H650Z" fill="#c78a1c"/><path d="M0 184H150V190H0ZM650 184H800V190H650Z" fill="#7a4a10"/>
+<path d="M30 172V130Q30 122 36 120V104H50V120Q56 122 56 130V172Z" fill="#4fd0a4"/><path d="M30 146H56V172H30Z" fill="#2f9e7c"/><path d="M35 98H51V106H35Z" fill="#c78a1c"/>
+<path d="M70 172Q62 140 86 132V112H98V132Q122 140 114 172Z" fill="#ff8fb8"/><path d="M66 152H118L114 172H70Z" fill="#c2347f"/><path d="M84 104H100V114H84Z" fill="#c78a1c"/>
+<path d="M126 172V126H140V172Z" fill="#f6c945"/><path d="M130 126V172M136 126V172" stroke="#a86a12"/>
+<path d="M664 172V112H680V172ZM682 172V122H698V172Z" fill="#b32e5f"/><path d="M700 172L712 116L727 119L715 172Z" fill="#7b3fc4"/><path d="M664 122H680M664 160H680M682 132H698M682 162H698" stroke="#ffe28a" stroke-width="2.500"/>
+<circle cx="758" cy="146" r="22" fill="#f1e8ff"/><path d="M744 160H772V172H744Z" fill="#f1e8ff"/><circle cx="750" cy="146" r="6" fill="#2b0f5a"/><circle cx="767" cy="146" r="6" fill="#2b0f5a"/><path d="M758 153l-4 6h8Z" fill="#2b0f5a"/></g>
+<!-- colgantes -->
+<g stroke="#c78a1c" stroke-width="2" fill="none"><path d="M90 0V34M166 0V62M640 0V58M716 0V30"/></g>
+<path d="M90 34A24 24 0 1 0 112 66A19 19 0 0 1 90 34Z" fill="#ffe28a"/><path d="M716 30l6 18 18 6-18 6-6 18-6-18-18-6 18-6Z" fill="#ffe28a"/>
+<g fill="#3fae86"><path d="M166 62q-22 14-18 44q14-10 18-28q4 18 18 28q4-30-18-44Z"/><path d="M640 58q-22 14-18 44q14-10 18-28q4 18 18 28q4-30-18-44Z"/></g>
+<!-- aura -->
+<ellipse class="aura mi" cx="400" cy="400" rx="300" ry="200" fill="url(#g1)"/><ellipse class="aura am" cx="400" cy="400" rx="300" ry="200" fill="url(#g2)"/>
+<!-- pelo de atrás -->
+<path d="M338 176C300 232 318 300 278 372C262 402 288 424 330 430H470C512 424 538 402 522 372C482 300 500 232 462 176Z" fill="#160528"/>
+<path d="M334 214C318 270 326 320 300 372M466 214C482 270 474 320 500 372" stroke="#5b2a96" stroke-width="5" fill="none"/>
+<!-- capa -->
+<path d="M400 296C340 300 268 326 236 398C216 446 210 500 208 540H592C590 500 584 446 564 398C532 326 460 300 400 296Z" fill="url(#capa)"/>
+<path d="M368 306L400 392L432 306Q400 326 368 306Z" fill="#1b0840"/><path d="M362 304Q376 372 400 398Q424 372 438 304" fill="none" stroke="url(#oro)" stroke-width="6"/>
+<path d="M286 372Q276 430 280 500M514 372Q524 430 520 500" stroke="#1f0845" stroke-width="5" fill="none" opacity=".7"/>
+<!-- cuello y cara -->
+<path d="M382 274H418V312Q400 330 382 312Z" fill="#cf937b"/>
+<path d="M350 208C348 254 366 294 400 300C434 294 452 254 450 208C448 172 352 172 350 208Z" fill="url(#piel)"/>
+<g fill="none" stroke-linecap="round"><g class="ceja1" stroke="#2a0d3d" stroke-width="5"><path d="M362 216Q376 204 392 213M408 213Q424 204 438 216"/></g><g class="ceja2" stroke="#2a0d3d" stroke-width="5"><path d="M361 212Q374 200 391 206M409 206Q426 200 439 212"/></g></g>
+<g id="ojos"><path d="M360 232Q376 218 393 233Q376 242 360 232ZM407 233Q424 218 440 232Q424 242 407 233Z" fill="#fffaf0"/><circle cx="377" cy="231" r="7" fill="#c98a12"/><circle cx="423" cy="231" r="7" fill="#c98a12"/><circle cx="377" cy="231" r="3.500" fill="#160528"/><circle cx="423" cy="231" r="3.500" fill="#160528"/><circle cx="379" cy="228" r="1.700" fill="#fff"/><circle cx="425" cy="228" r="1.700" fill="#fff"/><path d="M357 231Q376 214 394 233M406 233Q424 214 443 231" stroke="#2a0d3d" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<path d="M401 236Q396 252 393 257Q400 263 407 257" stroke="#b06a5c" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="366" cy="256" rx="11" ry="6" fill="#ff7f9c" opacity=".35"/><ellipse cx="434" cy="256" rx="11" ry="6" fill="#ff7f9c" opacity=".35"/>
+<path class="boca1" d="M382 275Q393 269 400 272Q407 269 418 273Q408 285 398 284Q388 283 382 275Z" fill="#8c1f5c"/>
+<g class="boca2"><path d="M378 271Q392 270 400 272Q408 270 422 271Q412 288 400 288Q388 288 378 271Z" fill="#a8245f"/><path d="M385 274Q400 278 415 274" stroke="#ffd9e4" stroke-width="2.500" fill="none"/></g>
+<path d="M430 244l1.500 0" stroke="#5b2a2a" stroke-width="3" stroke-linecap="round"/>
+<!-- mechones -->
+<path d="M352 184C338 226 352 262 338 306C332 330 340 350 334 372C314 340 316 300 322 262C326 226 330 196 352 184Z" fill="#220a3e"/><path d="M448 184C462 226 448 262 462 306C468 330 460 350 466 372C486 340 484 300 478 262C474 226 470 196 448 184Z" fill="#220a3e"/>
+<path d="M448 184C458 214 450 250 458 290C450 256 442 226 440 186Z" fill="#e8def5"/>
+<path d="M356 268v14M444 268v14" stroke="#f6c945" stroke-width="2"/><path d="M356 280a9 9 0 1 0 8 13a7 7 0 0 1-8-13Z" fill="#ffe28a"/><path d="M444 281l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#ffe28a"/>
+<!-- sombrero -->
+<path d="M334 180C340 120 362 66 392 34C410 14 446 12 470 34C450 34 440 44 440 60C446 104 458 140 466 180Z" fill="url(#som)"/>
+<path d="M336 166Q400 186 464 166L468 186Q400 206 332 186Z" fill="url(#oro)"/><path d="M400 164a13 13 0 1 0 12 19a10 10 0 0 1-12-19Z" fill="#4b1f8a"/>
+<path d="M258 194C290 168 340 178 400 188C460 178 510 168 542 194C520 216 460 206 400 206C340 206 280 216 258 194Z" fill="#3a1474"/><path d="M258 194C290 214 340 200 400 202C460 200 510 214 542 194C520 220 460 210 400 210C340 210 280 220 258 194Z" fill="#160528"/>
+<path d="M368 108l3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM420 84l2 7 7 2-7 2-2 7-2-7-7-2 7-2ZM398 138l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#ffe28a"/><circle cx="472" cy="36" r="7" fill="#ffe28a"/>
+<!-- mesa -->
+<path d="M0 486Q400 440 800 486V600H0Z" fill="url(#mesa)"/><path d="M0 486Q400 440 800 486" fill="none" stroke="url(#oro)" stroke-width="7"/>
+<g fill="none" stroke="#f6c945" stroke-width="2" opacity=".75"><ellipse cx="400" cy="548" rx="190" ry="38"/><ellipse cx="400" cy="548" rx="176" ry="33"/><path d="M400 515L503 575L232 538H568L297 575Z"/></g>
+<!-- cartas en la mesa -->
+<g><use href="#dorso" x="0" y="0" width="62" height="99" transform="translate(196 500) rotate(-16) skewX(-8)"/><use href="#dorso" width="62" height="99" transform="translate(228 492) rotate(-6) skewX(-8)"/><use href="#dorso" width="62" height="99" transform="translate(536 486) rotate(9) skewX(8)"/></g>
+<!-- brazos y bola -->
+<path d="M246 396Q226 470 306 484L340 456Q296 440 300 392ZM554 396Q574 470 494 484L460 456Q504 440 500 392Z" fill="#54209a"/><path d="M296 484L334 452L346 464L310 494ZM504 484L466 452L454 464L490 494Z" fill="url(#oro)"/>
+<ellipse cx="400" cy="506" rx="62" ry="12" fill="#12041f" opacity=".6"/><path d="M356 506Q400 474 444 506L436 518H364Z" fill="url(#oro)"/>
+<circle class="aura mi" cx="400" cy="440" r="62" fill="url(#bola)"/><circle class="aura am" cx="400" cy="440" r="62" fill="url(#bola2)"/>
+<path d="M368 456q14-24 34-12t32-14M372 470q18-12 32-4t26-8" stroke="#fff" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/><path d="M400 414l4 14 14 4-14 4-4 14-4-14-14-4 14-4Z" fill="#fff6d2"/>
+<g fill="url(#piel)"><path d="M318 462Q330 440 342 424Q350 416 352 426Q350 434 346 440Q356 424 362 424Q368 428 360 440L354 450Q364 440 368 444Q372 450 362 460Q350 478 332 484Z"/><path transform="translate(800 0) scale(-1 1)" d="M318 462Q330 440 342 424Q350 416 352 426Q350 434 346 440Q356 424 362 424Q368 428 360 440L354 450Q364 440 368 444Q372 450 362 460Q350 478 332 484Z"/></g>
+<g fill="#7b1f6a"><circle cx="350" cy="424" r="4"/><circle cx="363" cy="428" r="4"/><circle cx="367" cy="447" r="4"/><circle cx="450" cy="424" r="4"/><circle cx="437" cy="428" r="4"/><circle cx="433" cy="447" r="4"/></g>
+<!-- velas -->
+<circle cx="150" cy="384" r="110" fill="url(#g3)"/><circle cx="650" cy="384" r="110" fill="url(#g3)"/><circle cx="216" cy="428" r="70" fill="url(#g3)"/>
+<g><path d="M128 406H172V506Q150 516 128 506Z" fill="#f1e2ff"/><path d="M154 406H172V506Q164 511 154 512Z" fill="#b99be0"/><path d="M128 406q0 30 7 30t7-18q2 12 8 12V406Z" fill="#fff"/><path d="M200 446H232V512Q216 520 200 512Z" fill="#ffc7dc"/><path d="M218 446H232V512Q226 516 218 517Z" fill="#c9729c"/><path d="M628 406H672V506Q650 516 628 506Z" fill="#f1e2ff"/><path d="M654 406H672V506Q664 511 654 512Z" fill="#b99be0"/><path d="M628 406q0 24 8 24t7-14q2 20 7 20V406Z" fill="#fff"/></g>
+<g><path class="llama" d="M150 346Q168 380 160 396Q150 406 140 396Q132 380 150 346Z" fill="#ffb03a"/><path class="llama b2" d="M150 368Q158 386 154 396Q150 401 146 396Q142 386 150 368Z" fill="#fff6d2"/><path class="llama b2" d="M216 402Q229 426 223 438Q216 445 209 438Q203 426 216 402Z" fill="#ffb03a"/><path class="llama" d="M216 416Q222 430 219 438Q216 441 213 438Q210 430 216 416Z" fill="#fff6d2"/><path class="llama b2" d="M650 346Q668 380 660 396Q650 406 640 396Q632 380 650 346Z" fill="#ffb03a"/><path class="llama" d="M650 368Q658 386 654 396Q650 401 646 396Q642 386 650 368Z" fill="#fff6d2"/></g>
+</svg></div>
+<style>
+#panel{padding:22px max(16px,4vw) 48px;background:var(--tela);border-top:3px solid var(--oro);position:relative}
+#panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%23f6c945' stroke-width='2'%3E%3Cpath d='M50 26a18 18 0 1 0 17 24a14 14 0 0 1-17-24ZM160 30l4 14 14 4-14 4-4 14-4-14-14-4 14-4ZM40 150h40l-20-34ZM50 136h20M160 122l12 36-31-22h38l-31 22Z'/%3E%3Ccircle cx='110' cy='96' r='8'/%3E%3Ccircle cx='110' cy='96' r='1'/%3E%3Cpath d='M110 180q18-16 36 0q-18 16-36 0Z'/%3E%3C/svg%3E")}
+#panel>*{position:relative;max-width:760px;margin-inline:auto}
+#cab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#cab .fila{flex-wrap:nowrap;flex:none}
+#cab #musica{width:46px;height:46px;padding:0;border-radius:50%;border:2px solid var(--oro);display:grid;place-items:center}
+#musica svg{width:24px;fill:none;stroke:var(--oro);stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+#cab #musica[aria-pressed=true]{background:var(--oro)}#musica[aria-pressed=true] svg{stroke:#2a0d3d}#musica[aria-pressed=true] .x{display:none}
+#cab h1{font-size:26px;color:var(--oro)}
+#cab button{background:none;border:0;min-height:44px;padding:0 4px;color:var(--lila);text-decoration:underline;text-underline-offset:4px}
+.voz{font-size:clamp(28px,5vw,40px);margin-bottom:8px}
+.dice{color:var(--lila);font-size:19px;font-style:italic;margin-bottom:16px}
+#areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px;padding:0;border:0}
+#areas button{display:grid;justify-items:center;gap:4px;padding:12px 6px;border-radius:14px;border:2px solid #7b4cc0;background:#351463;line-height:1.15;min-height:104px;align-content:center}
+#areas svg{width:42px;height:42px;fill:none;stroke:var(--oro);stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+#areas [aria-pressed=true]{background:var(--oro);color:#2a0d3d;border-color:var(--brillo);font-weight:700}
+#areas [aria-pressed=true] svg{stroke:#2a0d3d}
+@media(max-width:380px){#areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label.t{display:block;margin-bottom:6px;color:var(--brillo)}
+textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:14px;border:2px solid #7b4cc0;background:#1b0838;resize:vertical;font-size:18px}
+textarea::placeholder{color:#b79bdc}
+.nota{font-size:15.500px;color:var(--lila)}
+#cuidado{border:2px solid var(--rosa);border-radius:14px;padding:16px;background:#3b1048;margin-block:14px}
+#cuidado a{color:var(--brillo);font-weight:700;white-space:nowrap}
+</style>
+<main id="panel">
+<div id="cab"><h1>El tarot de la bruja</h1><span class="fila"><button id="verDiario" type="button">Mis tiradas</button><button id="musica" type="button" aria-pressed="false" aria-label="Música" title="Música"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 24V7l14-3v17"/><circle cx="8.500" cy="24" r="3.500"/><circle cx="22.500" cy="21" r="3.500"/><path class="x" d="M4 4l24 24"/></svg></button></span></div>
+
+<section id="s-areas">
+<h2 class="voz">Pasá, te estaba esperando</h2>
+<p class="dice">Las velas ya sabían que venías. Decime, ¿sobre qué querés que hablen las cartas? Podés elegir más de una.</p>
+<div id="areas" role="group" aria-label="Áreas"></div>
+<label class="t" for="pregunta">Si tenés una pregunta, contámela</label>
+<textarea id="pregunta" rows="2" maxlength="500" placeholder="¿Qué puede decirme el tarot sobre…?"></textarea>
+<p class="nota" style="margin-top:6px">No tiene que ser de sí o no. Cuanto más abierta, más te dicen las cartas.</p>
+<button class="b o" id="aTirada" type="button">Seguir</button>
+</section>
+
+<style>
+#tipos{display:grid;gap:12px;margin-bottom:16px}
+#tipos button{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;text-align:left;padding:14px;border-radius:16px;border:2px solid #7b4cc0;background:#351463;line-height:1.35}
+#tipos button:hover{border-color:var(--oro)}
+#tipos h3{font-size:26px;margin-bottom:4px}
+#tipos svg{width:112px;height:84px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;margin-bottom:8px}
+.check input{width:24px;height:24px;accent-color:var(--oro);flex:none}
+</style>
+<section id="s-tirada" hidden>
+<h2 class="voz">¿Cuánto querés saber?</h2>
+<p class="dice">Una sola carta puede ser un relámpago. Nueve cuentan una historia entera.</p>
+<div id="tipos"></div>
+<label class="check" for="invertidas"><input type="checkbox" id="invertidas" checked> Permitir cartas invertidas</label>
+<label class="check" for="conPiedra"><input type="checkbox" id="conPiedra" checked> Sumar una piedra mágica con su energía</label>
+<button class="b" data-ir="areas" type="button">Volver</button>
+</section>
+
+<style>
+#abanico{display:flex;flex-wrap:wrap;justify-content:center;row-gap:10px;margin:18px 0;padding-left:34px}
+#abanico button{width:70px;margin-left:-34px;padding:0;border:0;background:none;border-radius:6px;transition:transform .18s;line-height:0}
+#abanico svg{width:100%;filter:none}
+#abanico button:hover,#abanico button:focus-visible{transform:translateY(-10px);z-index:2;position:relative}
+#abanico button:disabled{opacity:.16;transform:none}
+@media(min-width:700px){#abanico{padding-left:44px}#abanico button{width:100px;margin-left:-44px}}
+@media(max-width:420px){#abanico{padding-left:32px}#abanico button{width:58px;margin-left:-32px}}
+</style>
+<section id="s-elegir" hidden>
+<h2 class="voz" id="tElegir"></h2>
+<p class="dice">Respirá, pensá en lo tuyo y dejá que la mano vaya sola.</p>
+<div id="abanico"></div>
+<div class="fila"><button class="b o" id="elegiVos" type="button">Que elija la bruja</button><button class="b" id="mezclar" type="button">Mezclar de nuevo</button><button class="b" data-ir="tirada" type="button">Volver</button></div>
+</section>
+
+<style>
+#tablero{display:grid;gap:12px 10px;justify-content:center;margin:0 auto 20px;text-align:center}
+#tablero.n1{grid-template-columns:150px}
+#tablero.n3{grid-template-columns:repeat(3,minmax(0,150px))}
+#tablero.n9{grid-template-columns:repeat(3,minmax(0,92px)) 1px minmax(0,92px);grid-template-areas:". c . l d" "b a e l f" ". g . l h" ". . . l i";column-gap:10px}
+#tablero.n9::before{content:"";grid-area:l;background:var(--oro);opacity:.6}
+.puesto{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;font-size:15px;line-height:1.15;color:var(--lila)}
+.puesto .c{display:block;width:100%;position:relative;border-radius:8px;transition:transform .5s;line-height:0}
+.puesto .c>svg{width:100%;display:block}
+.puesto.nueva .c{animation:vuelta .7s}
+@keyframes vuelta{from{transform:rotateY(90deg) scale(1.060)}to{transform:none}}
+.inv{transform:rotate(180deg)}
+.puesto[aria-current=true] .c{box-shadow:0 0 0 4px var(--brillo),0 0 26px #f6c94599}
+.puesto[aria-current=true]{color:var(--brillo);font-weight:700}
+.puesto.sig .c{box-shadow:0 0 0 3px var(--rosa)}
+svg .num{font:700 20px Grenze Gotisch,Georgia,serif;fill:#ffe9a3}svg .nom{font-family:Grenze Gotisch,Georgia,serif;font-weight:700;fill:#ffe9a3}
+#acc{justify-content:center;margin-bottom:20px}
+#carta{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:22px}
+#carta .g{line-height:0}#carta .g svg{width:100%}
+#carta h3{font-size:36px}
+#carta .k{color:var(--oro);margin-bottom:8px}
+#carta .q{font-style:italic;color:var(--rosa);font-size:20px}
+@media(max-width:560px){#carta{grid-template-columns:minmax(0,1fr);gap:12px}#carta .g{width:200px;margin-inline:auto}#carta h3,#carta .k{text-align:center}}
+.oir{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px 4px 10px;border-radius:22px;border:2px solid var(--oro);background:none;color:var(--brillo);font-weight:700}
+.oir:hover{background:#f6c94522}.oir svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+.oir svg path:first-child{fill:currentColor}.oir.on{background:var(--oro);color:#2a0d3d}.oir.on .o1{animation:onda 1s infinite alternate}.oir.on .o2{animation:onda 1s .3s infinite alternate}
+@keyframes onda{from{opacity:.2}}
+.msj .oir{margin-top:4px}
+#avisoVoz{color:var(--rosa);margin:0 0 12px}
+#piedra:not(:empty){display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;align-items:center;padding:16px;border-radius:16px;border:2px solid var(--oro);background:#34125f;margin-bottom:22px}
+#piedra>svg{width:100%}#piedra h3{font-size:32px;margin-bottom:4px}#piedra .k{color:var(--oro);margin-bottom:8px}
+#piedra.sale>svg{animation:sale .9s}@keyframes sale{from{transform:translateY(40px) scale(.3) rotate(-30deg);opacity:0}}
+@media(max-width:560px){#piedra:not(:empty){grid-template-columns:minmax(0,1fr);gap:8px}#piedra>svg{width:170px;margin-inline:auto}}
+#charla{display:grid;gap:14px;margin-block:22px 16px}
+.msj{border-radius:16px;padding:16px 18px;background:#160628;border:1.500px solid #7b4cc0}
+.msj.lec{border-color:var(--oro)}
+.msj h3{font-size:27px;margin-bottom:8px}
+.msj p:last-child{margin:0}
+.msj.yo{justify-self:end;max-width:85%;background:var(--viola);border-color:transparent}
+.msj .mini{float:right;width:92px;margin:0 0 8px 14px;line-height:0}.msj .mini svg{width:100%}
+.espera::after{content:"";display:inline-block;width:1.500em;text-align:left;animation:pts 1.400s steps(4) infinite}
+@keyframes pts{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+#repreg{display:grid;gap:10px;margin-bottom:20px}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+#chips button{min-height:44px;padding:6px 16px;border-radius:22px;border:1.500px solid var(--lila);background:none;color:var(--lila)}
+#chips button:hover{color:var(--brillo);border-color:var(--oro)}
+</style>
+<section id="s-mesa" hidden>
+<h2 class="voz" id="tMesa"></h2>
+<p class="dice" id="dMesa"></p>
+<div id="tablero"></div>
+<div class="fila" id="acc"><button class="b o" id="siguiente" type="button">Dar vuelta la carta</button><button class="b o" id="leer" type="button">Pedir la lectura completa</button></div>
+<div id="carta" aria-live="polite"></div>
+<div id="piedra" aria-live="polite"></div>
+<div id="charla" aria-live="polite"></div>
+<p id="avisoVoz" role="status" hidden></p>
+<div id="repreg" hidden>
+<h3 style="font-size:30px">¿Querés repreguntar?</h3>
+<div id="chips"></div>
+<label class="t" for="otra">Preguntale a la bruja</label>
+<textarea id="otra" rows="2" maxlength="500" placeholder="Hay algo que no me quedó claro…"></textarea>
+<label class="check" for="sacar"><input type="checkbox" id="sacar" checked> Sacar una carta más para responder</label>
+<div class="fila"><button class="b o" id="enviar" type="button">Preguntar</button><button class="b" id="frenar" type="button" hidden>Frenar</button></div>
+</div>
+<button class="b" id="nueva" type="button">Empezar otra tirada</button>
+</section>
+
+<div id="cuidado" role="alert" tabindex="-1" hidden>
+<p><strong>Dejo las cartas a un lado, porque lo que escribiste importa más.</strong></p>
+<p>Siento mucho que estés pasando por algo así. Esto no es para las cartas ni para llevarlo en soledad. ¿Estás pensando en quitarte la vida, o corrés peligro ahora? Si es así, llamá al <a href="tel:911">911</a> o andá a la guardia más cercana, y pedile a alguien de confianza que se quede con vos.</p>
+<p>En Argentina podés hablar a cualquier hora con la línea de salud mental, <a href="tel:08009990091">0800-999-0091</a>. El Centro de Asistencia al Suicida atiende de 8 a 24 en el <a href="tel:135">135</a> (CABA y Gran Buenos Aires) o el <a href="tel:08003451435">0800-345-1435</a> (todo el país). Si estás en otro país, llamá a tu número local de emergencias.</p>
+<button class="b" id="cerrarCuidado" type="button">Volver</button>
+</div>
+<p class="nota" style="margin-top:26px">Las cartas sirven para pensarte, no para adivinar el futuro. Por temas de salud, legales o de plata, consultá también a un profesional.</p>
+</main></div>
+
+<style>
+dialog{width:min(640px,calc(100vw - 32px));max-height:84vh;overflow:auto;border:3px solid var(--oro);border-radius:18px;background:var(--tela);color:var(--tinta);padding:22px}
+dialog::backdrop{background:#0b0216cc}
+dialog details{border-top:1px solid #7b4cc0;padding:10px 0}
+dialog summary{min-height:44px;cursor:pointer;color:var(--brillo)}
+</style>
+<dialog id="diario" aria-labelledby="tDiario"><h2 id="tDiario" style="font-size:34px;margin-bottom:8px">Mis tiradas</h2><p class="nota">Se guardan solo en este navegador.</p><div id="listaDiario"></div><div class="fila" style="margin-top:16px"><button class="b o" id="cerrarDiario" type="button">Cerrar</button><button class="b" id="borrarDiario" type="button">Borrar todas</button></div></dialog>
+
+<script src="cartas.js"></script>
+<script src="dibujos.js"></script>
+<script src="piedras.js"></script>
+<script src="sonido.js"></script>
+<script src="app.js"></script>
+</body></html>
