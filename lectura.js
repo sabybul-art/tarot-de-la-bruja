@@ -28,9 +28,11 @@ const LEE=[
 const ELEM={fuego:['el fuego','el impulso, el deseo y la decisión'],agua:['el agua','la emoción, la memoria y la intuición'],aire:['el aire','las ideas, las palabras y las elecciones'],tierra:['la tierra','lo concreto, el cuerpo y el tiempo']};
 const FALTA={fuego:'un poco de iniciativa',agua:'darle lugar a lo que sentís',aire:'ponerle palabras claras',tierra:'bajar esto a algo concreto'};
 const RAIZ={1:'el comienzo y la voluntad',2:'el equilibrio entre lo que sabés y lo que mostrás',3:'dar forma a algo propio',4:'la estructura que necesita transformarse',5:'encontrar la medida entre la norma y tu verdad',6:'la diferencia entre elegir y atarse',7:'saber cuándo avanzar y cuándo dejar caer',8:'la confianza que se recupera con suavidad',9:'buscar luz en medio de la duda'};
+const NUMERO={1:'los comienzos',2:'los encuentros y las elecciones',3:'lo que crece cuando se comparte',4:'la estabilidad y sus límites',5:'atravesar un conflicto o una falta',6:'recuperar el equilibrio después de lo difícil',7:'revisar qué querés antes de seguir',8:'el movimiento y el esfuerzo sostenido',9:'lo que se junta cuando falta poco para el final',10:'el cierre de un ciclo'};
 const ele=c=>LEE[c.i][5],ima=c=>LEE[c.i][c.v?1:0],abre=c=>c.v?0:LEE[c.i][6];
+const mayor=c=>c.i<22;
 const raiz=c=>{let n=c.i;while(n>9)n=String(n).split('').reduce((a,b)=>a+ +b,0);return n};
-const nm=c=>CARTAS[c.i].n+(c.v?' al revés':'');
+const nm=c=>(mayor(c)?'':/^(Sota|Reina)/.test(CARTAS[c.i].n)?'La ':'El ')+CARTAS[c.i].n+(c.v?' al revés':'');
 const opuestos=(a,b)=>['fuegoagua','aguafuego','airetierra','tierraaire'].includes(ele(a)+ele(b));
 const May=s=>s[0].toUpperCase()+s.slice(1);
 const lista=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' y '+a[a.length-1];
@@ -43,10 +45,20 @@ function mirarConjunto(c){
  const [dom,k]=Object.entries(cu).sort((a,b)=>b[1]-a[1])[0],emp=Object.values(cu).filter(x=>x===k).length>1;
  if(k*3>=n*(n===3?2:1)&&!emp)o.push(['elemento',`Lo que más pesa es ${ELEM[dom][0]}: ${ELEM[dom][1]}.`]);
  const f=Object.keys(ELEM).filter(e=>!cu[e]);if(n===9&&f.length)o.push(['falta',`Lo que casi no aparece también habla: hace falta ${lista(f.map(e=>FALTA[e]))}.`]);
- const g=[0,0,0];c.forEach(x=>{if(x.i)g[Math.floor((x.i-1)/7)]++});const m=Math.max(...g),j=g.indexOf(m);
+ const g=[0,0,0];c.forEach(x=>{if(x.i&&mayor(x))g[Math.floor((x.i-1)/7)]++});const m=Math.max(...g),j=g.indexOf(m);
  if(m*3>=n*2)o.push(['recorrido',['Casi todas tus cartas son del primer tramo del camino, el de los vínculos, el trabajo y el lugar que ocupás en el mundo.','Casi todas tus cartas son del tramo del medio, el del viaje hacia adentro. Acá pesa más entenderte que apurarte.','Casi todas tus cartas son del último tramo, el de las transformaciones grandes. No es algo menor, así que tenete paciencia.'][j]]);
- const r={};c.forEach(x=>{if(x.i)(r[raiz(x)]??=[]).push(x)});const par=Object.entries(r).sort((a,b)=>b[1].length-a[1].length)[0];
+ const r={};c.forEach(x=>{if(x.i)(mayor(x))&&(r[raiz(x)]??=[]).push(x)});const par=Object.entries(r).sort((a,b)=>b[1].length-a[1].length)[0];
  if(par&&par[1].length>1)o.push(['números',`${lista(par[1].map(nm))} comparten la misma raíz, el ${par[0]}, y por eso el tema se repite: ${RAIZ[par[0]]}.`]);
+ else{
+  const q={};c.forEach(x=>{if(!mayor(x)&&CARTAS[x.i].rango<11)(q[CARTAS[x.i].rango]??=[]).push(x)});const z=Object.entries(q).sort((a,b)=>b[1].length-a[1].length)[0];
+  if(z&&z[1].length>1)o.push(['números',`${lista(z[1].map(nm))} repiten el mismo número, y con eso insisten en un tema: ${NUMERO[z[0]]}.`]);
+ }
+ const M=c.filter(mayor).length;
+ if(n===9&&M>=5)o.push(['peso','Salieron muchos arcanos mayores. Lo que preguntás toca temas de fondo, de esos que marcan una etapa.']);
+ else if(M===0)o.push(['peso','Son todos arcanos menores. Esto se juega en lo cotidiano, en gestos y decisiones que están bastante en tus manos.']);
+ else if(n===9&&M<=3)o.push(['peso',`Entre tantas cartas del día a día, ${M===1?'hay un solo arcano mayor y conviene escucharlo':'los arcanos mayores marcan el tema de fondo'}: ${lista(c.filter(mayor).map(nm))}.`]);
+ const F=c.filter(x=>CARTAS[x.i].rango>10);
+ if(F.length>=(n===3?2:3))o.push(['figuras','Hay varias figuras en la mesa. Pueden ser personas cercanas o distintas partes de vos, y todas quieren opinar.']);
  const v=c.filter(x=>x.v).length;
  if(v*2>n)o.push(['invertidas','Hay varias cartas invertidas. No es un mal augurio: muestra energía trabada, algo que pide un ajuste antes de avanzar.']);
  else if(!v&&n===9)o.push(['invertidas','No salió ninguna carta invertida, así que la energía corre sin demasiadas trabas.']);
@@ -96,17 +108,17 @@ function leerTirada({cartas:c,preg,area,piedra}){
  if(n===3){
   const f=c[2];
   out.push(`Mirada entera, tu tirada cuenta un recorrido. Venís de ${ima(c[0])}, estás atravesando ${ima(c[1])} y, si seguís por acá, te acercás a ${ima(f)}.`);
-  out.push(`${nm(c[0])} explica por qué hoy aparece ${nm(c[1])}. ${paso(c[0],c[1])}. Después llega ${nm(f)}. ${paso(c[1],f)}.${o.length?' '+usa('elemento','números','recorrido','invertidas'):''}`);
+  out.push(`${nm(c[0])} explica por qué hoy aparece ${nm(c[1])}. ${paso(c[0],c[1])}. Después llega ${nm(f)}. ${paso(c[1],f)}.${o.length?' '+usa('elemento','peso','números','recorrido','figuras','invertidas'):''}`);
   out.push(responder(t,t==='sino'||t==='cuando'?f:k,c[0])+' '+area(k));
   out.push(`${LEE[c[0].i][3]===L[3]?'Tenés a favor '+L[3]:'De lo vivido te queda un recurso: '+LEE[c[0].i][3]}. Lo que podría complicar el camino es ${LEE[f.i][4]}.`);
  }
  if(n===9){
   const inf=c.slice(6),ay=inf.reduce((a,b)=>abre(b)>abre(a)?b:a),fr=inf.filter(x=>x!==ay).reduce((a,b)=>abre(b)<abre(a)?b:a),ot=inf.find(x=>x!==ay&&x!==fr);
-  out.push(`Antes que cada carta, miro la mesa entera. ${usa('elemento','recorrido')||'No manda una sola fuerza: hay varias cosas moviéndose a la vez.'} En el centro estás vos, con ${nm(c[0])}: ${ima(c[0])}.`);
+  out.push(`Antes que cada carta, miro la mesa entera. ${usa('elemento','recorrido','peso')||'No manda una sola fuerza: hay varias cosas moviéndose a la vez.'} En el centro estás vos, con ${nm(c[0])}: ${ima(c[0])}.`);
   out.push(`La historia viene de ${ima(c[1])}, que es lo que trajo ${nm(c[1])}. Hoy te encuentra en ${ima(c[2])}, con ${nm(c[2])}. ${paso(c[1],c[2])}. Muy cerca asoma ${nm(c[3])}, con ${ima(c[3])}, y como fondo del año queda ${nm(c[4])}: ${ima(c[4])}.`);
   out.push(responder(t,k,c[1])+' '+area(k));
   out.push(`Alrededor de esa respuesta hay tres fuerzas. ${nm(ay)} te ayuda con ${LEE[ay.i][3]}. ${nm(fr)} advierte sobre ${LEE[fr.i][4]}. Y ${nm(ot)} suma ${ima(ot)}.${usa('números')?' '+usa('números'):''}`);
-  const x=usa('invertidas','falta');
+  const x=usa('figuras','invertidas','falta');
   out.push(`${x?x+' ':''}Entre quien sos hoy, con ${nm(c[0])}, y lo que propone el año, con ${nm(c[4])}, el puente es ${L[2]}.`);
  }
  const p=piedra>=0?PIEDRAS[piedra]:null;

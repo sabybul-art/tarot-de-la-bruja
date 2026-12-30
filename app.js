@@ -21,7 +21,8 @@ const VACIO=()=>({paso:'areas',areas:[],preg:'',tipo:0,inv:true,mazo:[],usadas:[
 let S=VACIO(),ocupada=null,recien=-1,sinIA=false,hablando='';
 
 /* azar */
-const azar=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+// azar parejo: descarta los valores que inclinarían la balanza
+const azar=n=>{const a=new Uint32Array(1),tope=2**32-2**32%n;do crypto.getRandomValues(a);while(a[0]>=tope);return a[0]%n};
 function mezclar(){const m=CARTAS.map((_,i)=>i);for(let i=m.length-1;i>0;i--){const j=azar(i+1);[m[i],m[j]]=[m[j],m[i]]}S.mazo=m.map(i=>({i,v:S.inv&&azar(3)===0}));S.usadas=[];S.cartas=[];S.piedra=-1}
 const nom=c=>CARTAS[c.i].n+(c.v?' invertida':'');
 const nomSuave=c=>CARTAS[c.i].n+(c.v?' (invertida)':'');
@@ -100,7 +101,7 @@ Cómo leés, en este orden:
 3. Contás una sola historia con movimiento: de dónde viene, qué está en juego ahora, hacia dónde se inclina. Cada posición marca el tiempo o el papel de su carta.
 4. Contestás la pregunta concreta, sin rodeos, con lo que muestran las cartas. Si piden un sí o un no, das una tendencia y de qué depende. Si piden un cuándo, das una condición y no una fecha.
 5. Marcás la tensión principal, el recurso con el que cuenta la persona y el riesgo a cuidar.
-Seguís la mirada simbólica de Rachel Pollack y Sallie Nichols: las cartas muestran fuerzas presentes y ayudan a pensar, no fijan el destino. Una carta invertida señala algo bloqueado, desviado o por ajustar. La Muerte, La Torre y El Diablo son símbolos, nunca anuncios literales. Interpretás con tus palabras, sin citar libros.
+Seguís la mirada simbólica de Rachel Pollack y Sallie Nichols: las cartas muestran fuerzas presentes y ayudan a pensar, no fijan el destino. Una carta invertida señala algo bloqueado, desviado o por ajustar. Los arcanos mayores hablan de temas de fondo y los menores de la vida diaria: bastos es impulso y acción, copas emoción y vínculos, espadas ideas y conflictos, oros lo material y el cuerpo. Las figuras pueden ser personas o partes de quien consulta. La Muerte, La Torre, El Diablo y las espadas más duras son símbolos, nunca anuncios literales. Interpretás con tus palabras, sin citar libros.
 Evitá las frases que le sirven a cualquiera ("a veces dudás de vos", "se vienen cambios"). Cada afirmación tiene que salir de una carta, de su posición o de lo que escribió la persona. Si falta información, decilo o dejá una pregunta, no la inventes.
 
 Reglas:

@@ -181,13 +181,14 @@ textarea::placeholder{color:#b79bdc}
 </section>
 
 <style>
-#abanico{display:flex;flex-wrap:wrap;justify-content:center;row-gap:10px;margin:18px 0;padding-left:34px}
-#abanico button{width:70px;margin-left:-34px;padding:0;border:0;background:none;border-radius:6px;transition:transform .18s;line-height:0}
+#abanico{display:flex;flex-wrap:wrap;justify-content:center;margin:18px 0 22px;padding:0 0 0 48px}
+#abanico button{width:72px;height:68px;margin-left:-48px;padding:0;border:0;background:none;border-radius:6px;transition:transform .18s;line-height:0}
 #abanico svg{width:100%;filter:none}
 #abanico button:hover,#abanico button:focus-visible{transform:translateY(-10px);z-index:2;position:relative}
 #abanico button:disabled{opacity:.16;transform:none}
-@media(min-width:700px){#abanico{padding-left:44px}#abanico button{width:100px;margin-left:-44px}}
-@media(max-width:420px){#abanico{padding-left:32px}#abanico button{width:58px;margin-left:-32px}}
+#abanico{padding-bottom:50px}
+@media(min-width:700px){#abanico{padding-left:62px}#abanico button{width:92px;height:84px;margin-left:-62px}#abanico{padding-bottom:66px}}
+@media(max-width:420px){#abanico{padding-left:36px}#abanico button{width:60px;height:56px;margin-left:-36px}}
 </style>
 <section id="s-elegir" hidden>
 <h2 class="voz" id="tElegir"></h2>
@@ -281,7 +282,9 @@ svg .num{font:700 20px Grenze Gotisch,Georgia,serif;fill:#ffe9a3}svg .nom{font-f
 <p>Primero mira la tirada entera: la carta clave, los elementos, los números que se repiten y las invertidas. Después une todo en una sola historia y contesta tu pregunta.</p>
 <p>No hay evidencia científica de que el tarot prediga el futuro. Algunos estudios chicos lo describen como una herramienta para reflexionar, y así está pensado acá.</p>
 <ul>
-<li>Rachel Pollack, Los 78 grados de sabiduría del Tarot, y Sallie Nichols, Jung y el Tarot.</li>
+<li>Rachel Pollack, Los 78 grados de sabiduría del Tarot, y Sallie Nichols, Jung y el Tarot, para los arcanos mayores.</li>
+<li>Los arcanos menores siguen la tradición Rider-Waite, escritos con palabras propias y comparados con <a href="https://www.gutenberg.org/ebooks/43548">The Illustrated Key to the Tarot</a>. Las invertidas se leen con la idea de Pollack: una energía trabada, no una desgracia.</li>
+<li>Las piedras usan sus significados simbólicos tradicionales. No curan ni reemplazan un tratamiento.</li>
 <li><a href="https://marykgreer.com/2011/09/16/integrating-card-meanings-in-a-tarot-reading/">Mary K. Greer, cómo integrar las cartas de una tirada</a></li>
 <li><a href="https://benebellwen.com/wp-content/uploads/2015/01/01e-tarot-spread-practice.pdf">Benebell Wen, guía para leer tiradas (PDF)</a></li>
 <li><a href="https://dspace.library.uvic.ca/items/934ab6a7-fdd3-40fc-a475-093daecf52f5">Universidad de Victoria, el tarot como herramienta de autorreflexión</a></li>
@@ -296,10 +299,11 @@ dialog summary{min-height:44px;cursor:pointer;color:var(--brillo)}
 </style>
 <dialog id="diario" aria-labelledby="tDiario"><h2 id="tDiario" style="font-size:34px;margin-bottom:8px">Mis tiradas</h2><p class="nota">Se guardan solo en este navegador.</p><div id="listaDiario"></div><div class="fila" style="margin-top:16px"><button class="b o" id="cerrarDiario" type="button">Cerrar</button><button class="b" id="borrarDiario" type="button">Borrar todas</button></div></dialog>
 
-<script src="cartas.js"></script>
-<script src="dibujos.js"></script>
-<script src="piedras.js"></script>
-<script src="sonido.js"></script>
-<script src="lectura.js"></script>
-<script src="app.js"></script>
+<script src="cartas.js?v=4"></script>
+<script src="dibujos.js?v=4"></script>
+<script src="lectura.js?v=4"></script>
+<script src="menores.js?v=4"></script>
+<script src="piedras.js?v=4"></script>
+<script src="sonido.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body></html>
