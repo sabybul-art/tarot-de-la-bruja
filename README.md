@@ -1,6 +1,6 @@
 # El tarot de la bruja
 
-App web de tarot en español rioplatense. Una bruja te pregunta sobre qué áreas querés consultar, arma la tirada, te da un mensaje por carta y una lectura completa, y responde tus repreguntas.
+App web de tarot en español rioplatense. Una bruja te pregunta sobre qué áreas querés consultar, arma la tirada, te da una lectura completa al dar vuelta la última carta y responde tus repreguntas. El detalle de cada carta se despliega al tocarla.
 
 ## Qué tiene
 
@@ -30,6 +30,7 @@ No necesita instalación. Descargá los archivos y abrí `index.html` en el nave
 | `app.js` | Funcionamiento de la app |
 | `cartas.js` | Significados de las cartas |
 | `dibujos.js` | Dibujos de las cartas |
+| `lectura.js` | Interpretación de la tirada en conjunto |
 | `piedras.js` | Piedras, energías y dibujos |
 | `sonido.js` | Música |
 

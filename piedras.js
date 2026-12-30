@@ -30,4 +30,3 @@ function dibujarPiedra(i){
  }[p.f]();
  return `<svg viewBox="0 0 200 180" role="img" aria-label="${p.n}"><defs>${G}</defs><circle cx="102" cy="94" r="86" fill="url(#g3)"/><ellipse cx="102" cy="160" rx="66" ry="9" fill="#0c0216" opacity=".6"/>${D}${est(30,40,9)}${est(176,34,7)}${est(180,130,6)}</svg>`;
 }
-const BOLSA=`<svg viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="94" r="86" fill="url(#g3)"/><path d="M66 62C20 92 18 164 60 170H140C182 164 180 92 134 62Z" fill="url(#capa)"/><path d="M134 62C180 92 182 164 140 170H116C150 140 146 92 122 62Z" fill="#160528" opacity=".4"/><path d="M60 40Q72 22 84 36Q98 18 112 36Q126 22 142 40L132 62H68Z" fill="#9a55e8"/><path d="M62 58Q100 70 138 58V68Q100 80 62 68Z" fill="url(#oro)"/><path d="M128 66Q150 74 146 96M128 66Q136 84 128 100" stroke="#f6c945" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M100 94A24 24 0 1 0 122 128A19 19 0 0 1 100 94Z" fill="#f6c945"/>${est(116,108,9)}</svg>`;

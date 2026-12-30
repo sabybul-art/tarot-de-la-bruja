@@ -213,12 +213,18 @@ textarea::placeholder{color:#b79bdc}
 .puesto.sig .c{box-shadow:0 0 0 3px var(--rosa)}
 svg .num{font:700 20px Grenze Gotisch,Georgia,serif;fill:#ffe9a3}svg .nom{font-family:Grenze Gotisch,Georgia,serif;font-weight:700;fill:#ffe9a3}
 #acc{justify-content:center;margin-bottom:20px}
-#carta{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:22px}
-#carta .g{line-height:0}#carta .g svg{width:100%}
-#carta h3{font-size:36px}
-#carta .k{color:var(--oro);margin-bottom:8px}
-#carta .q{font-style:italic;color:var(--rosa);font-size:20px}
-@media(max-width:560px){#carta{grid-template-columns:minmax(0,1fr);gap:12px}#carta .g{width:200px;margin-inline:auto}#carta h3,#carta .k{text-align:center}}
+#lectura{margin-bottom:22px}#lectura .msj{font-size:19px}#detalle{margin-bottom:26px}
+#fichas details{border:1.500px solid #7b4cc0;border-radius:14px;background:#1f0a3f;margin-bottom:8px}
+#fichas details[open]{border-color:var(--oro)}
+#fichas summary{display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 14px;cursor:pointer;list-style:none}
+#fichas summary::-webkit-details-marker{display:none}
+#fichas summary::after{content:"";margin-left:auto;flex:none;width:11px;height:11px;border:solid var(--oro);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+#fichas details[open] summary::after{transform:rotate(225deg)}
+#fichas summary svg{width:32px;flex:none}#fichas summary span{color:var(--lila);line-height:1.25}#fichas summary b{display:block;color:var(--brillo);font-size:19px}
+.ficha{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;padding:8px 16px 18px;align-items:start}
+.ficha>svg{width:100%}.ficha .k{color:var(--oro)}.ficha .q{font-style:italic;color:var(--rosa);font-size:20px}
+@media(max-width:560px){.ficha{grid-template-columns:minmax(0,1fr)}.ficha>svg{width:180px;margin-inline:auto}}
+#metodo{margin-top:22px;border-top:1px solid #7b4cc0;padding-top:6px;font-size:16px}#metodo summary{min-height:44px;cursor:pointer;color:var(--brillo);display:flex;align-items:center}#metodo a{color:var(--brillo)}#metodo li{margin-bottom:6px}
 .oir{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px 4px 10px;border-radius:22px;border:2px solid var(--oro);background:none;color:var(--brillo);font-weight:700}
 .oir:hover{background:#f6c94522}.oir svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
 .oir svg path:first-child{fill:currentColor}.oir.on{background:var(--oro);color:#2a0d3d}.oir.on .o1{animation:onda 1s infinite alternate}.oir.on .o2{animation:onda 1s .3s infinite alternate}
@@ -247,9 +253,10 @@ svg .num{font:700 20px Grenze Gotisch,Georgia,serif;fill:#ffe9a3}svg .nom{font-f
 <h2 class="voz" id="tMesa"></h2>
 <p class="dice" id="dMesa"></p>
 <div id="tablero"></div>
-<div class="fila" id="acc"><button class="b o" id="siguiente" type="button">Dar vuelta la carta</button><button class="b o" id="leer" type="button">Pedir la lectura completa</button></div>
-<div id="carta" aria-live="polite"></div>
-<div id="piedra" aria-live="polite"></div>
+<div class="fila" id="acc"><button class="b o" id="siguiente" type="button">Dar vuelta la carta</button></div>
+<div id="lectura" aria-live="polite"></div>
+<div id="piedra"></div>
+<div id="detalle" hidden><h3 style="font-size:30px;margin-bottom:10px">Carta por carta</h3><div id="fichas"></div></div>
 <div id="charla" aria-live="polite"></div>
 <p id="avisoVoz" role="status" hidden></p>
 <div id="repreg" hidden>
@@ -258,7 +265,7 @@ svg .num{font:700 20px Grenze Gotisch,Georgia,serif;fill:#ffe9a3}svg .nom{font-f
 <label class="t" for="otra">Preguntale a la bruja</label>
 <textarea id="otra" rows="2" maxlength="500" placeholder="Hay algo que no me quedó claro…"></textarea>
 <label class="check" for="sacar"><input type="checkbox" id="sacar" checked> Sacar una carta más para responder</label>
-<div class="fila"><button class="b o" id="enviar" type="button">Preguntar</button><button class="b" id="frenar" type="button" hidden>Frenar</button></div>
+<div class="fila"><button class="b o" id="enviar" type="button">Preguntar</button></div>
 </div>
 <button class="b" id="nueva" type="button">Empezar otra tirada</button>
 </section>
@@ -270,6 +277,15 @@ svg .num{font:700 20px Grenze Gotisch,Georgia,serif;fill:#ffe9a3}svg .nom{font-f
 <button class="b" id="cerrarCuidado" type="button">Volver</button>
 </div>
 <p class="nota" style="margin-top:26px">Las cartas sirven para pensarte, no para adivinar el futuro. Por temas de salud, legales o de plata, consultá también a un profesional.</p>
+<details id="metodo"><summary>Cómo interpreta la bruja</summary>
+<p>Primero mira la tirada entera: la carta clave, los elementos, los números que se repiten y las invertidas. Después une todo en una sola historia y contesta tu pregunta.</p>
+<p>No hay evidencia científica de que el tarot prediga el futuro. Algunos estudios chicos lo describen como una herramienta para reflexionar, y así está pensado acá.</p>
+<ul>
+<li>Rachel Pollack, Los 78 grados de sabiduría del Tarot, y Sallie Nichols, Jung y el Tarot.</li>
+<li><a href="https://marykgreer.com/2011/09/16/integrating-card-meanings-in-a-tarot-reading/">Mary K. Greer, cómo integrar las cartas de una tirada</a></li>
+<li><a href="https://benebellwen.com/wp-content/uploads/2015/01/01e-tarot-spread-practice.pdf">Benebell Wen, guía para leer tiradas (PDF)</a></li>
+<li><a href="https://dspace.library.uvic.ca/items/934ab6a7-fdd3-40fc-a475-093daecf52f5">Universidad de Victoria, el tarot como herramienta de autorreflexión</a></li>
+</ul></details>
 </main></div>
 
 <style>
@@ -284,5 +300,6 @@ dialog summary{min-height:44px;cursor:pointer;color:var(--brillo)}
 <script src="dibujos.js"></script>
 <script src="piedras.js"></script>
 <script src="sonido.js"></script>
+<script src="lectura.js"></script>
 <script src="app.js"></script>
 </body></html>

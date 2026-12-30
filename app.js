@@ -49,40 +49,38 @@ function pintarMesa(){
  const T=TIRADAS[S.tipo],n=T.pos.length,todas=S.vistas>=n;
  $('tablero').className='n'+n;
  $('tablero').innerHTML=T.pos.map((p,k)=>{const c=S.cartas[k],a=k<S.vistas;
-  return `<button type="button" class="puesto${k===recien?' nueva':''}${k===S.vistas?' sig':''}" data-p="${k}" ${k===S.sel?'aria-current="true"':''} ${k>S.vistas?'disabled':''} style="${n===9?'grid-area:'+CELDA[k]:''}" aria-label="${p[0]}: ${a?nom(c):'boca abajo'}"><span class="c"><svg viewBox="0 0 200 320" class="${a&&c.v?'inv':''}">${a?dibujarCarta(c.i):'<use href="#dorso"/>'}</svg></span>${p[0]}</button>`}).join('');
+  return `<button type="button" class="puesto${k===recien?' nueva':''}${k===S.vistas?' sig':''}" data-p="${k}" ${todas||k===S.vistas?'':'disabled'} style="${n===9?'grid-area:'+CELDA[k]:''}" aria-label="${p[0]}: ${a?nom(c):'boca abajo'}"><span class="c"><svg viewBox="0 0 200 320" class="${a&&c.v?'inv':''}">${a?dibujarCarta(c.i):'<use href="#dorso"/>'}</svg></span>${p[0]}</button>`}).join('');
  recien=-1;
  $('tMesa').textContent=todas?'Las cartas hablaron':S.vistas?'Seguí, que hay más':'Tus cartas están en la mesa';
- $('dMesa').textContent=todas?(n>1?'Tocá cualquiera para volver a mirarla, o escuchá lo que dicen juntas.':'Escuchá lo que tiene para vos.'):'Tocá la que brilla para darla vuelta.';
- $('siguiente').hidden=todas;$('siguiente').textContent=S.vistas?'Dar vuelta la siguiente':'Dar vuelta la carta';
- $('leer').hidden=!todas||S.charla.length>0;$('leer').classList.toggle('o',!(S.conPiedra&&S.piedra<0));
- if(S.sel<0)$('carta').innerHTML='';
- else{const c=S.cartas[S.sel],d=CARTAS[c.i],p=T.pos[S.sel];
-  $('carta').innerHTML=`<div class="g"><svg viewBox="0 0 200 320" class="${c.v?'inv':''}">${dibujarCarta(c.i)}</svg></div><div><h3>${nomSuave(c)}</h3><p class="k">${p[0]}: ${p[1]}. ${d.c[0].toUpperCase()+d.c.slice(1)}.</p><p>${c.v?d.i:d.d}</p><p>${enArea(c)}</p><p class="q">${d.p}</p>${oir('c'+S.sel)}</div>`}
- pintarPiedra();
- pintarCharla();
+ $('dMesa').textContent=todas?'Esta es tu lectura completa. Si querés ver una carta en detalle, tocala.':'Tocá la que brilla para darla vuelta. Cuando estén todas, te cuento lo que dicen juntas.';
+ $('acc').hidden=todas;$('siguiente').textContent=S.vistas?'Dar vuelta la siguiente':'Dar vuelta la carta';
+ $('detalle').hidden=!todas;
+ $('fichas').innerHTML=todas?T.pos.map((p,k)=>{const c=S.cartas[k],d=CARTAS[c.i];
+  return `<details id="f${k}"><summary><svg viewBox="0 0 200 320" class="${c.v?'inv':''}">${dibujarCarta(c.i)}</svg><span><b>${nomSuave(c)}</b>${p[0]}</span></summary><div class="ficha"><svg viewBox="0 0 200 320" class="${c.v?'inv':''}">${dibujarCarta(c.i)}</svg><div><p class="k">${p[0]}: ${p[1]}. ${d.c[0].toUpperCase()+d.c.slice(1)}.</p><p>${c.v?d.i:d.d}</p><p>${enArea(c)}</p><p class="q">${d.p}</p>${oir('c'+k)}</div></div></details>`}).join(''):'';
+ pintarPiedra();pintarCharla();
 }
 function pintarPiedra(){
  const P=$('piedra');P.className='';
- if(!S.conPiedra||S.vistas<TIRADAS[S.tipo].pos.length){P.innerHTML='';return}
- if(S.piedra<0){P.innerHTML=`${BOLSA}<div><h3>La bolsa de las piedras</h3><p>Meté la mano sin mirar. Una piedra quiere acompañar tu tirada.</p><button class="b o" id="sacarPiedra" type="button">Sacar una piedra</button></div>`;return}
+ if(S.piedra<0||S.vistas<TIRADAS[S.tipo].pos.length){P.innerHTML='';return}
  const p=PIEDRAS[S.piedra];
- P.innerHTML=`${dibujarPiedra(S.piedra)}<div><h3>${p.n}</h3><p class="k">Energía de ${p.e}.</p><p>${p.m}</p><p>${p.k}</p>${oir('p')}</div>`;
+ P.innerHTML=`${dibujarPiedra(S.piedra)}<div><h3>${p.n}</h3><p class="k">Tu piedra. Energía de ${p.e}.</p><p>${p.m}</p><p>${p.k}</p>${oir('p')}</div>`;
 }
 const limpiar=t=>t.replace(/^\s*\[[^\]\n]{0,24}\]?\s*/,'').replace(/\*\*|__|^#+\s*/gm,'').trim();
 function parrafos(el,t){t.split(/\n{2,}/).forEach(x=>{if(!x.trim())return;const p=document.createElement('p');p.textContent=x.trim();el.append(p)})}
 function pintarCharla(){
- const C=$('charla');C.textContent='';
+ const C=$('charla');C.textContent='';$('lectura').textContent='';
  S.charla.forEach((m,k)=>{const d=document.createElement('div');d.className='msj '+(m.q==='yo'?'yo':m.lec?'lec':'');
   if(m.lec){const h=document.createElement('h3');h.textContent='Lo que dicen tus cartas';d.append(h)}
   if(m.c){const x=document.createElement('div');x.className='mini';x.innerHTML=`<svg viewBox="0 0 200 320" class="${m.c.v?'inv':''}">${dibujarCarta(m.c.i)}</svg>`;d.append(x)}
   if(m.t)parrafos(d,m.t);
-  else{const p=document.createElement('p');p.className='espera';p.textContent=m.c?'Mirá la carta que salió mientras la escucho':'La bruja mira la bola de cristal';d.append(p)}
+  else{const p=document.createElement('p');p.className='espera';p.textContent=m.c?'Mirá la carta que salió mientras la escucho':'La bruja mira la mesa entera';d.append(p)}
   if(m.nota){const p=document.createElement('p');p.className='nota';p.textContent=m.nota;d.append(p)}
   if(m.q==='bruja'&&m.t&&!(ocupada&&k===S.charla.length-1))d.insertAdjacentHTML('beforeend',oir('m'+k));
-  C.append(d)});
- const lista=S.charla.length>0;
- $('repreg').hidden=!lista;
- $('enviar').disabled=!!ocupada;$('frenar').hidden=!ocupada;$('nueva').hidden=!lista;
+  if(ocupada&&k===S.charla.length-1)d.insertAdjacentHTML('beforeend','<button type="button" class="oir" data-frenar>Frenar</button>');
+  (m.lec?$('lectura'):C).append(d)});
+ const hay=!!S.charla[0]?.t&&!(ocupada&&S.charla.length===1);
+ $('repreg').hidden=!hay;
+ $('enviar').disabled=!!ocupada;$('nueva').hidden=!hay;
  $('chips').innerHTML=CHIPS.map((c,i)=>`<button type="button" data-q="${i}" ${ocupada?'disabled':''}>${c}</button>`).join('');
  const quedan=S.mazo.length-S.usadas.length;$('sacar').disabled=!quedan;if(!quedan)$('sacar').checked=false;
 }
@@ -93,15 +91,22 @@ const espera=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]
 const areasTxt=()=>S.areas.map(a=>AREAS.find(x=>x[0]===a)[1]).join(', ')||'la vida en general';
 const fichaCarta=(c,pos)=>`- ${pos?pos+': ':''}${nomSuave(c)}. Sentido: ${c.v?CARTAS[c.i].i:CARTAS[c.i].d} Según el área: ${enArea(c)} Pregunta junguiana: ${CARTAS[c.i].p} Gesto posible: ${CARTAS[c.i].k}`;
 function base(){
- const T=TIRADAS[S.tipo],largo={1:'entre 90 y 130 palabras',3:'entre 160 y 220 palabras',9:'entre 300 y 380 palabras'}[S.tipo];
+ const T=TIRADAS[S.tipo],largo={1:'entre 90 y 130 palabras',3:'entre 160 y 220 palabras',9:'entre 320 y 420 palabras'}[S.tipo];
  return `Sos la bruja de una app de tarot. Hablás en español rioplatense, de vos, sin marcar género de quien consulta. Tu tono depende de lo que te pregunten: misteriosa y evocadora cuando la consulta es curiosa, abierta o espiritual; amorosa, cálida y contenedora cuando hay dolor, miedo, tristeza o inseguridad; clara y firme, con cariño, cuando alguien necesita un límite. Sos sabia y nunca asustás.
 
-Cómo leés: seguís la mirada simbólica de Rachel Pollack y Sallie Nichols. Las cartas muestran fuerzas presentes y ayudan a pensar, no fijan el destino. Una carta invertida señala algo bloqueado, desviado o por equilibrar. La Muerte, La Torre y El Diablo son símbolos, nunca anuncios literales. Interpretás con tus palabras, sin citar libros.
+Cómo leés, en este orden:
+1. Mirás la mesa entera antes que cada carta: qué clima hay, qué se repite, qué falta, qué carta se roba la atención.
+2. Elegís la carta clave (${nomSuave(claveDe(S.cartas))} es la candidata) y leés las demás en relación con ella: cuáles la apoyan, cuáles la tensionan, cuál abre la salida.
+3. Contás una sola historia con movimiento: de dónde viene, qué está en juego ahora, hacia dónde se inclina. Cada posición marca el tiempo o el papel de su carta.
+4. Contestás la pregunta concreta, sin rodeos, con lo que muestran las cartas. Si piden un sí o un no, das una tendencia y de qué depende. Si piden un cuándo, das una condición y no una fecha.
+5. Marcás la tensión principal, el recurso con el que cuenta la persona y el riesgo a cuidar.
+Seguís la mirada simbólica de Rachel Pollack y Sallie Nichols: las cartas muestran fuerzas presentes y ayudan a pensar, no fijan el destino. Una carta invertida señala algo bloqueado, desviado o por ajustar. La Muerte, La Torre y El Diablo son símbolos, nunca anuncios literales. Interpretás con tus palabras, sin citar libros.
+Evitá las frases que le sirven a cualquiera ("a veces dudás de vos", "se vienen cambios"). Cada afirmación tiene que salir de una carta, de su posición o de lo que escribió la persona. Si falta información, decilo o dejá una pregunta, no la inventes.
 
 Reglas:
 - Empezá SIEMPRE con [misteriosa] o [amorosa], el tono que elegiste, y seguí en la misma línea.
 - Texto corrido en párrafos cortos separados por una línea en blanco. Sin títulos, listas, emojis ni asteriscos.
-- Nombrá las cartas, contá cómo se hablan entre ellas y conectalas con lo que pregunta la persona. No las repitas una por una como un catálogo.
+- Nombrá las cartas, contá cómo se hablan entre ellas y conectalas con lo que pregunta la persona. No hagas un catálogo carta por carta: el detalle de cada una ya está aparte.
 - No afirmes hechos futuros como seguros ni digas qué piensa o hace en secreto otra persona. No diagnostiques, no recomiendes tratamientos, inversiones ni acciones legales. Si preguntan por salud, embarazo, plata o juicios, hablá de lo emocional y sugerí ver a un profesional.
 - Si la persona cuenta violencia o peligro, dejá el personaje, creele y sugerí pedir ayuda (en Argentina, 144 por violencia de género y 911 en una emergencia).
 - Si hay señales de que piensa en morir o lastimarse, dejá el personaje y las cartas, preguntale directamente si está pensando en suicidarse, no nombres métodos, y pasale el 911, la línea de salud mental 0800-999-0091 (24 horas) y el 135.
@@ -111,7 +116,7 @@ Reglas:
 Áreas elegidas: ${areasTxt()}.
 Pregunta: ${S.preg?JSON.stringify(S.preg):'no hizo una pregunta puntual'}.
 Tirada (${T.n}):
-${S.cartas.map((c,k)=>fichaCarta(c,`${T.pos[k][0]} (${T.pos[k][1]})`)).join('\n')}${S.piedra>=0?`\nPiedra que salió de la bolsa: ${PIEDRAS[S.piedra].n}, energía de ${PIEDRAS[S.piedra].e}. ${PIEDRAS[S.piedra].m} Gesto: ${PIEDRAS[S.piedra].k} Sumala a la lectura como símbolo, sin atribuirle poderes curativos.`:''}
+${S.cartas.map((c,k)=>fichaCarta(c,`${T.pos[k][0]} (${T.pos[k][1]})`)).join('\n')}${mirarConjunto(S.cartas).length?'\nLo que se ve en el conjunto:\n'+mirarConjunto(S.cartas).map(x=>'- '+x[1]).join('\n'):''}${S.piedra>=0?`\nPiedra que salió de la bolsa: ${PIEDRAS[S.piedra].n}, energía de ${PIEDRAS[S.piedra].e}. ${PIEDRAS[S.piedra].m} Gesto: ${PIEDRAS[S.piedra].k} Sumala a la lectura como símbolo, sin atribuirle poderes curativos.`:''}
 
 Hacé la lectura completa, ${largo}. Respondé a la pregunta si la hay. Cerrá con un mensaje breve para llevarse y un gesto concreto.`;
 }
@@ -125,32 +130,8 @@ function mensajes(){
 }
 const animoDe=t=>/^\s*\[\s*amorosa/i.test(t)?'amorosa':'misteriosa';
 const TRISTE=/miedo|triste|dolor|sol[oa]\b|llor|angust|ansie|perd[ií]|extrañ|duel|separ|dej[oó]|mal\b|cansad/i;
-function lecturaPropia(){
- const T=TIRADAS[S.tipo],c=S.cartas,n=c.length,out=[];
- const res=n===9?c[5]:c[n-1],D=x=>CARTAS[x.i];
- out.push(S.preg?'Escuché tu pregunta y la dejé flotando sobre la mesa. Esto es lo que vuelve.':'No trajiste una pregunta puntual, y está bien. Las cartas eligieron de qué hablar.');
- if(n===1)out.push(`Salió ${nomSuave(c[0])}, que trae ${D(c[0]).c}. ${enArea(c[0])}`);
- if(n===3)out.push(`Venís de ${nomSuave(c[0])}, con ${D(c[0]).c}. Hoy estás en ${nomSuave(c[1])}, donde se mueven ${D(c[1]).c}. El camino se inclina hacia ${nomSuave(c[2])}: ${D(c[2]).c}.`);
- if(n===9){
-  out.push(`En el centro estás vos, con ${nomSuave(c[0])}. ${c[0].v?D(c[0]).i:D(c[0]).d}`);
-  out.push(`Atrás queda ${nomSuave(c[1])}, ahora manda ${nomSuave(c[2])} y ya asoma ${nomSuave(c[3])}. De fondo, para el año que viene, te acompaña ${nomSuave(c[4])}, con ${D(c[4]).c}.`);
-  out.push(`A lo que preguntás responde ${nomSuave(res)}. ${res.v?D(res).i:D(res).d}`);
-  out.push(`Alrededor influyen ${nomSuave(c[6])}, ${nomSuave(c[7])} y ${nomSuave(c[8])}. Fijate en ${D(c[6]).c.split(',')[0]}, ${D(c[7]).c.split(',')[0]} y ${D(c[8]).c.split(',')[0]}, porque por ahí pasa la llave.`);
- }
- if(n>1){
-  const g=[0,0,0];c.forEach(x=>{if(x.i)g[Math.floor((x.i-1)/7)]++});const m=Math.max(...g);
-  if(m*2>n)out.push(['Casi todo sucede en el mundo de afuera: decisiones, vínculos, el lugar que ocupás.','Casi todo sucede hacia adentro. Es tiempo de escucharte más que de correr.','Son cartas grandes, de cambios profundos. Tenete paciencia.'][g.indexOf(m)]);
-  const v=c.filter(x=>x.v).length;
-  if(v*2>n)out.push('Salieron muchas cartas invertidas. Hay energía trabada, no perdida: algo pide que lo destrabes con suavidad.');
- }
- if(S.piedra>=0){const p=PIEDRAS[S.piedra];out.push(`Y te acompaña una piedra: ${p.n}, con energía de ${p.e}. ${p.m}`)}
- out.push(`Llevate esta pregunta: ${D(res).p} Y un gesto para hoy: ${D(res).k}`);
- return out.join('\n\n');
-}
-function respuestaPropia(q,c){
- const x=c||(S.tipo===9?S.cartas[5]:S.cartas[S.cartas.length-1]),d=CARTAS[x.i];
- return `${c?'Para eso salió':'Para eso vuelvo a mirar'} ${nomSuave(x)}, con ${d.c}.\n\n${x.v?d.i:d.d} ${enArea(x)}\n\n${d.p} ${d.k}`;
-}
+const lecturaPropia=()=>leerTirada({cartas:S.cartas,preg:S.preg,area:enArea,piedra:S.piedra});
+const respuestaPropia=(q,c)=>leerRepregunta({q,nueva:c,cartas:S.cartas,area:enArea});
 async function hablar(m,propia){
  const mio=S,ac=new AbortController();ocupada=ac;pintarCharla();
  const vivo=()=>S===mio&&ocupada===ac;
@@ -189,9 +170,6 @@ function pintarDiario(){const l=leerD(),L=$('listaDiario');L.textContent='';$('b
 $('verDiario').onclick=()=>{pintarDiario();$('diario').showModal()};
 $('cerrarDiario').onclick=()=>$('diario').close();
 $('borrarDiario').onclick=e=>{const b=e.currentTarget;if(b.dataset.s){try{localStorage.removeItem(CL)}catch{}delete b.dataset.s;b.textContent='Borrar todas';pintarDiario()}else{b.dataset.s=1;b.textContent='¿Seguro? Tocá otra vez'}};
-
-/* piedra */
-$('piedra').onclick=e=>{if(!e.target.closest('#sacarPiedra'))return;S.piedra=azar(PIEDRAS.length);tintinear(true);pintarMesa();$('piedra').className='sale';$('piedra').scrollIntoView({block:'nearest'});if(S.charla[0]?.t)guardar();ver()};
 
 /* música: arranca con el primer toque, salvo que la persona la haya apagado */
 let audio=null,mus=null,reloj=0,suena=false;
@@ -273,27 +251,34 @@ $('abanico').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||b.disabled)
 const libre=()=>{const l=S.mazo.map((_,i)=>i).filter(i=>!S.usadas.includes(i));return l[azar(l.length)]};
 $('elegiVos').onclick=()=>{while(S.cartas.length<TIRADAS[S.tipo].pos.length)tomar(libre());listo()};
 $('mezclar').onclick=()=>{mezclar();pintar()};
-function destapar(){if(S.vistas>=S.cartas.length)return;callar();S.sel=recien=S.vistas++;tintinear();pintarMesa();ver();$('carta').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+const suave=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function destapar(){
+ const n=TIRADAS[S.tipo].pos.length;if(S.vistas>=n)return;
+ callar();S.sel=recien=S.vistas++;const fin=S.vistas>=n;tintinear(fin);
+ if(fin){if(S.conPiedra&&S.piedra<0)S.piedra=azar(PIEDRAS.length);pedirLectura()}
+ pintarMesa();ver();
+ if(fin)setTimeout(()=>$('lectura').scrollIntoView({block:'nearest',behavior:suave()}),900);
+}
+function pedirLectura(){if(ocupada||S.charla.length)return;const m={q:'bruja',lec:true,t:''};S.charla.push(m);hablar(m,lecturaPropia)}
 $('siguiente').onclick=destapar;
-$('tablero').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const k=+b.dataset.p;if(k===S.vistas)destapar();else{callar();S.sel=k;pintarMesa();ver();$('carta').scrollIntoView({block:'nearest'})}};
-$('leer').onclick=()=>{if(ocupada)return;callar();const m={q:'bruja',lec:true,t:''};S.charla.push(m);hablar(m,lecturaPropia);pintarMesa();$('charla').scrollIntoView({block:'start'})};
+$('tablero').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const k=+b.dataset.p;if(k===S.vistas)destapar();else{const f=$('f'+k);f.open=true;f.scrollIntoView({block:'center',behavior:suave()});f.querySelector('summary').focus({preventScroll:true})}};
 function preguntar(q){
  q=q.trim();if(!q||ocupada)return;callar();if(cuidar(q)){$('otra').value='';return}
  let c=null;if($('sacar').checked&&S.usadas.length<S.mazo.length){const i=libre();S.usadas.push(i);c=S.mazo[i]}
  S.charla.push({q:'yo',t:q,saca:c});const m={q:'bruja',t:'',c};S.charla.push(m);$('otra').value='';
- hablar(m,()=>respuestaPropia(q,c));$('charla').children[S.charla.length-2]?.scrollIntoView({block:'start'});
+ hablar(m,()=>respuestaPropia(q,c));$('charla').children[S.charla.length-3]?.scrollIntoView({block:'start'});
 }
 $('enviar').onclick=()=>preguntar($('otra').value);
 $('otra').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();preguntar($('otra').value)}};
 $('chips').onclick=e=>{const b=e.target.closest('[data-q]');if(b&&!b.disabled)preguntar(CHIPS[b.dataset.q])};
-$('frenar').onclick=()=>ocupada?.abort();
+$('s-mesa').addEventListener('click',e=>{if(e.target.closest('[data-frenar]'))ocupada?.abort()});
 $('nueva').onclick=()=>{ocupada?.abort();ocupada=null;S=VACIO();$('pregunta').value='';$('otra').value='';ir('areas')};
 
 /* anillo de símbolos en la ventana */
 $('anillo').innerHTML=Array.from({length:24},(_,i)=>`<g transform="rotate(${i*15} 400 210) translate(400 24)">${i%2?'<circle r="2.500"/>':i%4?'<path d="M0-7A7 7 0 1 0 6 3A5.500 5.500 0 0 1 0-7Z"/>':'<path d="M0-8L2-2L8 0L2 2L0 8L-2 2L-8 0L-2-2Z"/>'}</g>`).join('');
 
 function arrancar(d){
- if(d?.S){S={...VACIO(),...d.S};$('pregunta').value=d.p||'';$('otra').value=d.o||'';const u=S.charla[S.charla.length-1];if(u&&u.q==='bruja'&&!u.t){u.t=u.lec?lecturaPropia():respuestaPropia('',u.c);u.a='misteriosa'}}
+ if(d?.S){S={...VACIO(),...d.S};$('pregunta').value=d.p||'';$('otra').value=d.o||'';const u=S.charla[S.charla.length-1];if(u&&u.q==='bruja'&&!u.t){u.t=u.lec?lecturaPropia():respuestaPropia('',u.c);u.a='misteriosa'}if(S.paso==='mesa'&&S.tipo&&S.vistas>=TIRADAS[S.tipo].pos.length&&!S.charla.length)S.charla.push({q:'bruja',lec:true,t:lecturaPropia(),a:'misteriosa'})}
  pintar();
 }
 pintar();
